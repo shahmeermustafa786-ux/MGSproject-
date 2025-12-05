@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rochester Structural</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+    }
+
+    body {
+      background: #f5f8ff;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f6fff, #0040b8);
+      color: white;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(15, 111, 255, 0.5);
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    header p {
+      margin-top: 0.75rem;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0.95;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto 3rem;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    .card p.subtitle {
+      margin-bottom: 1.25rem;
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+
+    /* Company description box */
+    .company-description textarea {
+      width: 100%;
+      min-height: 140px;
+      border-radius: 12px;
+      border: 1px solid #cbd5f5;
+      padding: 0.9rem 1rem;
+      font-size: 0.98rem;
+      resize: vertical;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+      background: #f9fbff;
+    }
+
+    .company-description textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px #2563eb33;
+      background: #fff;
+    }
+
+    /* Team list */
+    .team-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .team-member {
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      background: #f1f5ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border: 1px solid transparent;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s,
+        border-color 0.2s;
+    }
+
+    .team-member:hover {
+      background: #e0ecff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+      border-color: #bfdbfe;
+    }
+
+    .team-name {
+      font-weight: 500;
+      font-size: 0.98rem;
+      color: #111827;
+    }
+
+    .team-email-link {
+      font-size: 0.83rem;
+      text-decoration: none;
+      color: #2563eb;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid #bfdbfe;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .team-email-link:hover {
+      background: #2563eb;
+      color: white;
+      border-color: #1d4ed8;
+    }
+
+    /* Links section */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .links a {
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.98rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid #2563eb;
+      color: #2563eb;
+      background: #eff6ff;
+      transition: background 0.2s, color 0.2s, transform 0.15s,
+        box-shadow 0.2s;
+    }
+
+    .links a:hover {
+      background: #2563eb;
+      color: #eff6ff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Rochester Structural</h1>
+    <p>
+      A collaborative consulting team delivering smart, data-driven solutions
+      for real business challenges.
+    </p>
+  </header>
+
+  <main>
+    <!-- Company description card -->
+    <section class="card company-description">
+      <h2>About Rochester Structural</h2>
+      <p class="subtitle">
+        Here's a little about us!
+      </p>
+      <textarea
+        placeholder="We are a Rochester based company focused on maximizing a companies potential.Through our many ventures and services we use our talents to ensure the highest quality product is delivered to our clients. With talent ranging from a variety of places which can utilize a variety of skills. When deciding which of our services to purchase please look at our list of professionals below all of which are available and qualified to answer any questions."
+      ></textarea>
+    </section>
+
+    <!-- Team members card -->
+    <section class="card">
+      <h2>Our Team</h2>
+      <p class="subtitle">Click a name to start an email to that team member.</p>
+
+      <div class="team-list">
+        <!-- Alphabetical by last name -->
+        <div class="team-member">
+          <span class="team-name">Bohrer, Alex</span>
+          <a class="team-email-link" href="mailto:abbohrer@buffalo.edu">
+            Email Alex
+          </a>
+        </div>
+
+        <div class="team-member">
+          <span class="team-name">Guiry, Aidan</span>
+          <a class="team-email-link" href="mailto:aidangui@buffalo.edu">
+            Email Aidan
+          </a>
+        </div>
+
+        <div class="team-member">
+          <span class="team-name">Kirkley, Jaxon</span>
+          <a class="team-email-link" href="mailto:jaxonkir@buffalo.edu">
+            Email Jaxon
+          </a>
+        </div>
+
+        <div class="team-member">
+          <span class="team-name">Mustafa, Shahmeer</span>
+          <a class="team-email-link" href="mailto:mustafa2@buffalo.edu">
+            Email Shahmeer
+          </a>
+        </div>
+
+        <div class="team-member">
+          <span class="team-name">Stansberry, Charles</span>
+          <a class="team-email-link" href="mailto:cdstansb@buffalo.edu">
+            Email Charles S.
+          </a>
+        </div>
+
+        <div class="team-member">
+          <span class="team-name">Zhang, Charles</span>
+          <a class="team-email-link" href="mailto:czhang94@buffalo.edu">
+            Email Charles Z.
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links / tools card -->
+    <section class="card">
+      <h2>Tools & Resources</h2>
+      <p class="subtitle">
+        Quick access to key platforms used by Rochester Structural.
+      </p>
+      <div class="links">
+        <a href="https://login.salesforce.com/" target="_blank" rel="noopener noreferrer">
+          sales force login
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Rochester Structural. All rights reserved.
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
